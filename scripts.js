@@ -1,4 +1,5 @@
 import { getEulerAnglesFromRotationMatrix, updateHUD } from './utils.js';
+import { viewMatrix, projectionMatrix, cameraMatrix, updateCameraMatrix} from './camera.js';
 import { mat4 } from 'https://cdn.jsdelivr.net/npm/gl-matrix@3.4.3/+esm';
 
 const canvas = document.getElementById("simulador");
@@ -36,23 +37,6 @@ canvas.addEventListener("mousemove", (e) => {
   yaw = Math.max(-Math.PI / 1 + 0.01, Math.min(Math.PI / 1 - 0.01, yaw));
 });
 
-function updateCameraMatrix() {
-  const direction = [
-    Math.cos(pitch) * Math.sin(yaw),
-    Math.sin(pitch),
-    Math.cos(pitch) * Math.cos(yaw)
-  ];
-
-  const eye = [-5, 0, 0]; // cameraPos
-  const center = [
-    eye[0] + direction[0],
-    eye[1] + direction[1],
-    eye[2] + direction[2]
-  ];
-  const up = [0, 0, 1];
-
-  mat4.lookAt(viewMatrix, eye, center, up);
-}
 
 function loop() {
   updateCameraMatrix();
@@ -61,12 +45,6 @@ function loop() {
   requestAnimationFrame(loop);
 }
 
-//this one is to save my lookAt matrix
-  const viewMatrix = mat4.create();
-//this one is to project the points into the screen
-  const projectionMatrix = mat4.create();
-//this one is to save and extract the Yaw,Pitch,Roll and translation from my viewMatrix
-  const cameraMatrix = mat4.create();
   let uViewMatrixLocation;
   let uProjectionMatrixLocation;
 
