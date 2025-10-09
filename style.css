@@ -5,7 +5,8 @@ body {
   padding: 2rem;
 }
 canvas {
+  display: block;
+  width: 800px;
+  height: 600px;
   border: 1px solid #444;
-  margin-top: 2rem;
 }
-

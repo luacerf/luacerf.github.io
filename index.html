@@ -2,13 +2,19 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Metajuego Gundam TCG</title>
+  <title>Prueba hola manu</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Bienvenido al metajuego de Gundam TCG</h1>
-  <p>Análisis estratégico, simulaciones y visualizaciones.</p>
+  <h1>Prueba hola manu</h1>
+  <p>Prueba hola manu</p>
   <canvas id="simulador" width="800" height="600"></canvas>
-  <script src="scripts.js"></script>
+  <div id="hud" style="color: white; position: absolute; top: 200px; left: 10px; font-family: monospace;">
+  Yaw: 0<br>
+  Pitch: 0<br>
+  Roll: 0
+</div>
+  <script src="https://cdn.jsdelivr.net/npm/gl-matrix@3.4.3/gl-matrix-min.js"></script>
+  <script type="module" src="scripts.js"></script>
 </body>
 </html>
