@@ -1,8 +1,8 @@
 import { getEulerAnglesFromRotationMatrix, updateHUD } from './utils.js';
+import { mat4 } from 'https://cdn.jsdelivr.net/npm/gl-matrix@3.4.3/+esm';
 
 const canvas = document.getElementById("simulador");
 const gl = canvas.getContext("webgl");
-const mat4 = glMatrix.mat4;
 
 //this has to go in another page
 
