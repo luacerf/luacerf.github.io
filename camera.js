@@ -7,9 +7,9 @@ export const projectionMatrix = mat4.create();
 //this one is to save and extract the Yaw,Pitch,Roll and translation from my viewMatrix
 export const cameraMatrix = mat4.create();
 
-export let yaw = 0, pitch = 0;
 
-export function updateCameraMatrix() {
+
+export function updateCameraMatrix(yaw, pitch) {
   const direction = [
     Math.cos(pitch) * Math.sin(yaw),
     Math.sin(pitch),

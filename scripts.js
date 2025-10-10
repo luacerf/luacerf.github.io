@@ -1,12 +1,12 @@
 import { getEulerAnglesFromRotationMatrix, updateHUD } from './utils.js';
-import { viewMatrix, projectionMatrix, cameraMatrix, updateCameraMatrix, yaw, pitch} from './camera.js';
+import { viewMatrix, projectionMatrix, cameraMatrix, updateCameraMatrix } from './camera.js';
 import { mat4 } from 'https://cdn.jsdelivr.net/npm/gl-matrix@3.4.3/+esm';
 
 const canvas = document.getElementById("simulador");
 const gl = canvas.getContext("webgl");
 
 //this has to go in another page
-
+let yaw = 0, pitch = 0;
 let lastX, lastY;
 let isMouseDown = false;
 
@@ -38,7 +38,7 @@ canvas.addEventListener("mousemove", (e) => {
 
 
 function loop() {
-  updateCameraMatrix();
+  updateCameraMatrix(yaw, pitch);
   updateHUD({ yaw, pitch, roll: 0 }); // si solo usas yaw/pitch
   drawScene();
   requestAnimationFrame(loop);
