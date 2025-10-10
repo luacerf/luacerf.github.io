@@ -1,5 +1,5 @@
 import { getEulerAnglesFromRotationMatrix, updateHUD } from './utils.js';
-import { viewMatrix, projectionMatrix, cameraMatrix, updateCameraMatrix} from './camera.js';
+import { viewMatrix, projectionMatrix, cameraMatrix, updateCameraMatrix, yaw, pitch} from './camera.js';
 import { mat4 } from 'https://cdn.jsdelivr.net/npm/gl-matrix@3.4.3/+esm';
 
 const canvas = document.getElementById("simulador");
@@ -8,7 +8,6 @@ const gl = canvas.getContext("webgl");
 //this has to go in another page
 
 let lastX, lastY;
-let yaw = 0, pitch = 0;
 let isMouseDown = false;
 
 canvas.addEventListener("mousedown", (e) => {
